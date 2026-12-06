@@ -1,7 +1,11 @@
-# To prevent accidentally uploading the dataset
+# To prevent accidentally uploading the dataset or model
 *.json
 *.jsonl
 *.zip
+*.tar*
+*.xz*
+model/
+data/model/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
