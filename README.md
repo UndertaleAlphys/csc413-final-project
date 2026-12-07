@@ -1,25 +1,46 @@
-### TODO
 
-A README file with the following component:
+## Introduction
+The deep learning model we built for this project is capable of analysing English business review text to produce a sentiment score which may be mapped to a 1-5 star score. The model’s             architecture involves an encoder-only Transformer stack which utilizes modern BPE+CLS Tokenization techniques. 
 
-- Introduction that states the deep learning model that you are building
-- Model:
-    - A figure/diagram of the model architecture that demonstrates understanding of the steps involved in computing the forward pass
+## Model
+<img width="972" height="600" alt="37307550-c4cc-443c-8dc9-a6af5fb80a80" src="https://github.com/user-attachments/assets/332d02a9-dbcd-4bcf-ba8b-55c298db299a" />
+
+
     - Count the number of parameters in the model, and a description of where the parameters come from
     - Examples of how the model performs on two actual examples from the test set: one successful and one unsuccessful
-- Data:
-    - Describe the source of your data
-    - Provide summary statistics of your data to help interpret your results (similar to in the proposal)
-    - Describe how you transformed the data (e.g. any data augmentation techniques)
-    - If appropriate to your project, describe how the train/validation/test set was split. (Note that splitting the training/validation/test set is not always straightforward!)
-- Training:
+    
+## Data:
+Our project uses the review file from the Yelp Open Dataset that is provided by Yelp. It contained 6,990,280 reviews from 1,987,929 users across various business categories. Each review record includeded the review text, star rating, user and business IDs, date, and "useful", "funny", and "cool" vote counts. For this project, we used the review text as the model input and the star rating
+provided by its author as the target label, with five classes corresponding to 1 ~ 5 stars. No manual labeling was required as these ratings are included in the dataset.
+
+The number and proportion of reviews for each rating are shown in the figure below. The distribution indicates that the classes are imbalanced: five-star reviews account for 46.23% of the data, while two-star reviews account for 7.79%. 
+
+<img width="690" height="390" alt="9ce66bcb-1433-42e9-af6c-3e43bcbac082" src="https://github.com/user-attachments/assets/cb438ac1-b6d6-4612-9515-380c6b057326" />
+
+Furthermore, the following figure shows the review lengths measured in words that are separated by whitespace. The average length is 104.78 words, the median is 75 words, and 95% of reviews contain no more than 290 words. These statistics indicate that the review lengths vary considerably, and longer sequences may require more computation and memory.
+
+<img width="683" height="383" alt="ff12636d-2673-411d-8dca-d594afd34339" src="https://github.com/user-attachments/assets/768eb7b2-f391-4392-b5a8-67949f479dc6" />
+
+There were no data augmentation techniques applied to this project, as the training data was text and changing words in a sentence can easily alter its meaning or break grammar. 
+
+To partition the data, we grouped all reviews by user. If two users shared at least one identical normalized review text, we merged all their reviews into the same group, and repeated this process
+until no separate groups shared identical text. Next, we randomly split the groups into training, validation, and test sets using a fixed random seed of 1 to make the split reproducible. We assigned approximately 90% of groups to training, 5% to validation, and 5% to testing. The resulting splits contained 6,293,902, 348,138, and 348,240 reviews respectively. This grouping ensures that neither users nor identical texts appear across different splits, allowing us to evaluate model performance on reviews from unseen users.
+  
+## Training:
     - The training curve of your final model
     - A description how you tuned hyper-parameters
-- Results:
+    
+## Results:
     - Describe the quantitative measure that you are using to evaluate your result
     - Describe the quantitative and qualitative results
     - A justification that your implemented method performed reasonably, given the difficulty of the problem—or a hypothesis for why it doesn’t (this is extremely important)
-- Ethical Consideration:
-    - Description of a use of the system that could give rise to ethical issues. Are there limitations of your model? Your training data?
-- Authors
+
+## Ethical Consideration:
+Sentiment analysis models have a number of potential societal impacts and harmful consequences. Models such as the one we have built has the potential to misinterpret a user’s writing. Additionally, such models may be used to filter legitimate user content such as reviews in order to create a forced narrative, be it positive or negative. Sentiment analysis models also pose the risk of being used to analyse user data without consent. 
+
+By nature of the model we have constructed, we are only classifying whether a review rates a business positively or negatively. As such, our model will be unable to classify or correctly interpret more nuanced texts or reviews. This inability for nuance further feeds into the potential for misinterpretation, requiring delicate use to prevent negative outcomes. Additionally, as the training set consists primarily of user-generated content, there may be certain human-based biases which may correlate to unfair connotations as to what may classify as a positive or negative feature in any given review.
+
+Furthermore, we acknowledge that our dataset itself is biased. Specifically, all reviews are for businesses in North America from a select few cities. This bias in our dataset will cause our model trained on this dataset to only understand connotations relevant to such reviews, allowing for the possibility for unrelating texts (such as those using British English or businesses from elsewhere in the world) to be incorrectly classified.
+
+## Authors
     - A description of how the work was split—i.e. who did what in this project.
