@@ -59,9 +59,25 @@ Hyperparameters: <br>
     • We left FFN single-layered as it improved performance. <br>
     
 ## Results:
-    - Describe the quantitative measure that you are using to evaluate your result
-    - Describe the quantitative and qualitative results
-    - A justification that your implemented method performed reasonably, given the difficulty of the problem—or a hypothesis for why it doesn’t (this is extremely important)
+In the training stages for our model, our main measures for evaluation were the training/validation accuracy and the training/validation loss. We used Negative Log-Likelihood loss instead of Cross Entropy Loss because this was an ordinal regression problem and NLL loss allows the model to optimize the negative log-likelihood of the predicted class probabilities across the ordered categories. Furthermore the model outputs log-probabilities directly without applying softmax, and cross entropy loss expects raw logits.  
+
+Alongside training/validation accuracy, we used Mean Absolute Error and also used confusion matrices to see which stars the model predicted for the best, and which stars the model predicted for the worst, and see where the model was most confused. 
+
+The model with the ideal hyperparameters obtained a validation loss of 0.8776363977372197, a validation MAE of 0.3430478718209446 and a validation accuracy of 0.6974303293521534. Below is the validation confusion matrix:
+
+<img width="671" height="590" alt="image (1)" src="https://github.com/user-attachments/assets/cab9a5bf-0d22-4745-9ec4-82747f925717" />
+
+Once we had finalized our model, the model then made predictions on our test set which would show us how well it generalized. The model obtained a test loss of 0.8750945129313081, test MAE of 0.3443429818515966 and a test accuracy of 0.6956122214564668. Below is the test confusion matrix:
+
+<img width="1549" height="1217" alt="download" src="https://github.com/user-attachments/assets/a59bf689-13d3-4728-83a3-e1b7c4e82ad6" />
+
+This provides some insight on where things went right and wrong. Expectedly, the model predicted best for 1 star reviews and 5 star reviews. This is most likely because these two are the extreme sides of the sentiment a user can have, and there must have been a lot of common language between equally rated reviews the model easily could have picked up on. 
+
+The model seemed to struggle more with 2, 3 and 4 star reviews, but if you notice, the model doesn't tend to get the prediction extremely wrong, it's usually off by 1 star. Take class 2 stars for examples, you can see that most of the misclassifications are either 1 star or 3 stars, and that same behaviour is consistent across all the star classes. What this tells us is that the model is capable on picking up on the general sentiment a user has but is maybe struggling with picking up on the nuance a user may have.
+
+It's also worth pointing out that maybe the users themselves may have a tough time classifying whether they should give a 2, 3 or 4 star review. If you have a very bad experience with a restaurant for example that's easily a 1 out 5, if you had a very good experience then it's easily a 5 out of 5, but giving more middling scores could require a bit more thought and analysis. So when a user gives a score of 2, 3 or 4 stars, they could be leaving out context in their review, which could lead the model to make a misclassification.
+
+Regardless we still believe the model performed reasonably well, while the final testing accuracy does leave more to be desired, it doesn't tend to get predictions extremely wrong and usually picks up on general sentiment from a user and is more on average able to make the correct prediction. 
 
 ## Ethical Consideration:
 Sentiment analysis models have a number of potential societal impacts and harmful consequences. Models such as the one we have built has the potential to misinterpret a user’s writing. Additionally, such models may be used to filter legitimate user content such as reviews in order to create a forced narrative, be it positive or negative. Sentiment analysis models also pose the risk of being used to analyse user data without consent. 
