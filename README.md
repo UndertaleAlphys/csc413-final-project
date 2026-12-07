@@ -6,28 +6,28 @@ The deep learning model we built for this project is capable of analysing Englis
 <img width="972" height="600" alt="37307550-c4cc-443c-8dc9-a6af5fb80a80" src="https://github.com/user-attachments/assets/332d02a9-dbcd-4bcf-ba8b-55c298db299a" />
 
 There are a total of 8,743,428 parameters: <br>
-    - Token Embedding: 8000 × 384 = 3,072,000 <br>
-    - Learnable Positional Embedding: 256 × 384 = 98,304 <br>
-    - Transformer Encoder: 4 × 1,380,736 = 5,522,944 <br>
-    - Self-Attention: 591,360 <br>
-    - Encoder FFN: 787,840 <br>
-    - Layer Norm: 768 <br>
-    - FFN: 49,408 <br>
-    - Learnable Threshold: 4
+    • Token Embedding: 8000 × 384 = 3,072,000 <br>
+    • Learnable Positional Embedding: 256 × 384 = 98,304 <br>
+    • Transformer Encoder: 4 × 1,380,736 = 5,522,944 <br>
+    • Self-Attention: 591,360 <br>
+    • Encoder FFN: 787,840 <br>
+    • Layer Norm: 768 <br>
+    • FFN: 49,408 <br>
+    • Learnable Threshold: 4
    
 This was the best correct prediction our model made: <br>
-    - Test Index: 28397 <br>
-    - Ground Truth: Class 1 / Prediction: Class 1 <br>
-    - Probabilities: Class 1: 99.91% | Class 2: 0.08% | Class 3: 0.01% | Class 4: 0.00% | Class 5: 0.00% <br>
-    - Review Text: If I could give no stars I would.  Horrible staff.  They are rude.  Dr. put my daughter on Disability, then refused to sign the paperwork when he couldn't figure out what's      wrong with her.  So not only is she still in a lot of pain she's broke.  Do not go to this Doctor.
+    • Test Index: 28397 <br>
+    • Ground Truth: Class 1 / Prediction: Class 1 <br>
+    • Probabilities: Class 1: 99.91% | Class 2: 0.08% | Class 3: 0.01% | Class 4: 0.00% | Class 5: 0.00% <br>
+    • Review Text: If I could give no stars I would.  Horrible staff.  They are rude.  Dr. put my daughter on Disability, then refused to sign the paperwork when he couldn't figure out what's      wrong with her.  So not only is she still in a lot of pain she's broke.  Do not go to this Doctor.
 
 You can see the model is almost 100% confident that the review is a 1 star out of 5. It most likely picked up on words/sentences like "Horrible", "rude", "Do not go".
 
 This was the worst wrong prediction our model made: <br>
-     - Test Index: 143750 <br>
-     - Ground Truth: Class 5 / Prediction: Class 1 <br>
-     - Probabilities: Class 1: 99.75% | Class 2: 0.23% | Class 3: 0.02% | Class 4: 0.00% | Class 5: 0.00% <br>
-     - Review Text: I gave this place 5 stars ...... 5 negative stars that is.   Took the family, looks nothing like the pics online..... 3 tables, poor service, some food under cooked some over cooked. Used a groupon  (got scammed), had to pay additional. What a mess of a place............ We will never go again, do yourself a favor go to McDonalds instead.
+     • Test Index: 143750 <br>
+     • Ground Truth: Class 5 / Prediction: Class 1 <br>
+     • Probabilities: Class 1: 99.75% | Class 2: 0.23% | Class 3: 0.02% | Class 4: 0.00% | Class 5: 0.00% <br>
+     • Review Text: I gave this place 5 stars ...... 5 negative stars that is.   Took the family, looks nothing like the pics online..... 3 tables, poor service, some food under cooked some over cooked. Used a groupon  (got scammed), had to pay additional. What a mess of a place............ We will never go again, do yourself a favor go to McDonalds instead.
 
 This seems to be an error on the user's part, the review is quite negative of the restaurant, but the user gave it a score of 5 out of 5 stars. The model picked up on the negative sentiment, but since the user didn't correctly reflect their sentiment in the score, the model got the prediction very wrong. 
 
@@ -51,11 +51,12 @@ until no separate groups shared identical text. Next, we randomly split the grou
 ## Training:
 <img width="1186" height="390" alt="image" src="https://github.com/user-attachments/assets/0759a68b-658f-42d0-a56e-01e3831acc39" />
 
-    - Since roughly 62% of data are within 128 tokens, and roughly 87% of data are within 256 tokens, we chose MAX_LEN=256. 
-    - LLMs usually use dim=768 for token embedding dimensionality, but since we had a smaller classifier, we reduced D_MODEL by half to 384. 
-    - We set 4 Transformer heads and didn't tune this hyperparameter much.
-    - We chose 4 Transformer layers to save time.
-    - We left FFN single-layered as it improved performance. 
+Hyperparameters: <br>
+    • Since roughly 62% of data are within 128 tokens, and roughly 87% of data are within 256 tokens, we chose MAX_LEN=256. <br>
+    • LLMs usually use dim=768 for token embedding dimensionality, but since we had a smaller classifier, we reduced D_MODEL by half to 384. <br>
+    • We set 4 Transformer heads and didn't tune this hyperparameter much. <br>
+    • We chose 4 Transformer layers to save time. <br>
+    • We left FFN single-layered as it improved performance. <br>
     
 ## Results:
     - Describe the quantitative measure that you are using to evaluate your result
@@ -70,4 +71,8 @@ By nature of the model we have constructed, we are only classifying whether a re
 Furthermore, we acknowledge that our dataset itself is biased. Specifically, all reviews are for businesses in North America from a select few cities. This bias in our dataset will cause our model trained on this dataset to only understand connotations relevant to such reviews, allowing for the possibility for unrelating texts (such as those using British English or businesses from elsewhere in the world) to be incorrectly classified.
 
 ## Authors
-    - A description of how the work was split—i.e. who did what in this project.
+This was our work split: <br>
+    • Daniel Allen was responsible for implementing the transformer encoder stack using PyTorch libraries and ensuring the model is well-connected. <br>
+    • Jiayi ZHang was responsible for implementing the BPE tokenization algorithm, along with the related CLS token and pooling. <br>
+    • Abbas Peermohammed was responsible for properly integrating input embeddings and positional encoding, along with the final MLP layer. <br>
+    • Xiaole Fan was responsible for all dataset formatting and cleaning, including the training pipeline. <br>
