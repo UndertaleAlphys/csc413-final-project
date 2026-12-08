@@ -71,13 +71,7 @@ Once we had finalized our model, the model then made predictions on our test set
 
 <img width="1549" height="1217" alt="download" src="https://github.com/user-attachments/assets/a59bf689-13d3-4728-83a3-e1b7c4e82ad6" />
 
-This provides some insight on where things went right and wrong. Expectedly, the model predicted best for 1 star reviews and 5 star reviews. This is most likely because these two are the extreme sides of the sentiment a user can have, and there must have been a lot of common language between equally rated reviews the model easily could have picked up on. 
-
-The model seemed to struggle more with 2, 3 and 4 star reviews, but if you notice, the model doesn't tend to get the prediction extremely wrong, it's usually off by 1 star. Take class 2 stars for examples, you can see that most of the misclassifications are either 1 star or 3 stars, and that same behaviour is consistent across all the star classes. What this tells us is that the model is capable on picking up on the general sentiment a user has but is maybe struggling with picking up on the nuance a user may have.
-
-It's also worth pointing out that maybe the users themselves may have a tough time classifying whether they should give a 2, 3 or 4 star review. If you have a very bad experience with a restaurant for example that's easily a 1 out 5, if you had a very good experience then it's easily a 5 out of 5, but giving more middling scores could require a bit more thought and analysis. So when a user gives a score of 2, 3 or 4 stars, they could be leaving out context in their review, which could lead the model to make a misclassification.
-
-Regardless we still believe the model performed reasonably well, while the final testing accuracy does leave more to be desired, it doesn't tend to get predictions extremely wrong and usually picks up on general sentiment from a user and is more on average able to make the correct prediction. 
+Our model is overall fairly accurate, with an overall accuracy on our validation set of about 70%, and over 95% of all predictions being within ±1 star of the true star rating. Accuracy is proportional to how polarized the review is, with 1-star and 5-star reviews being correctly predicted more often. Our research did not yield any models predicting review stars, only simpler positive/neutral/negative sentiment classifiers. Unfortunately, this will skew any comparison to give a bias against our model. Regardless, our model performs rather favourably compared, Shobayo et al. [1] created several such sentiment classifier models for customer reviews using different transformer architectures and found their overall accuracy to be within 45% to 65%. Their research indicated this was a similar accuracy range for Large Language Models (LLMs) at the time such as ChatGPT 3.5.
 
 ## Ethical Consideration:
 Sentiment analysis models have a number of potential societal impacts and harmful consequences. Models such as the one we have built has the potential to misinterpret a user’s writing. Additionally, such models may be used to filter legitimate user content such as reviews in order to create a forced narrative, be it positive or negative. Sentiment analysis models also pose the risk of being used to analyse user data without consent. 
@@ -92,3 +86,8 @@ This was our work split: <br>
     • Jiayi ZHang was responsible for implementing the BPE tokenization algorithm, along with the related CLS token and pooling. <br>
     • Abbas Peermohammed was responsible for properly integrating input embeddings and positional encoding, along with the final MLP layer. <br>
     • Xiaole Fan was responsible for all dataset formatting and cleaning, including the training pipeline. <br>
+
+## References
+[1] O. Shobayo, S. Sasikumar, S. Makkar, and O. Okoyeigbo. Customer sentiments in product239
+reviews: A comparative study with GooglePaLM. Analytics, 3(2):241–254, 2024. doi: 10.3390/240
+analytics3020014. [URL](https://www.mdpi.com/2813-2203/3/2/14)
